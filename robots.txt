@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mo-chara-cafe.netlify.app/sitemap.xml
