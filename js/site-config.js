@@ -7,10 +7,10 @@
 
 const SITE = {
   // ── Real business details (updated) ──────────────────────────────────────
-  whatsapp: "919258839211",
-  phone: "+91 9258839211",
-  instagram: "@prabhat.kr42",
-  upiId: "2117prabhat@okaxis",
+  whatsapp: " ",
+  phone: " ",
+  instagram: " ",
+  upiId: " ",
   upiPayeeName: "Mo Chara Cafe",
   hours: "8:00 AM – 11:00 PM",
   hoursWeekend: "8:00 AM – 12:00 AM",
@@ -22,7 +22,7 @@ const SITE = {
   tagline: "Freshly Brewed Happiness",
   since: "2024",
 
-  email: "hello@mocharacafe.in",
+  email: " ",
 
   // Delivery rules — see order.html for the customer-facing explanation
   delivery: {
@@ -48,38 +48,10 @@ const SITE_UTILS = {
     return String(SITE.whatsapp).replace(/[^\d]/g, "");
   },
 
-  /** Pre-filled WhatsApp link. */
-  whatsappLink(message = "") {
-    const num = SITE_UTILS.whatsappNumber();
-    const text = message ? `?text=${encodeURIComponent(message)}` : "";
-    return `https://wa.me/${num}${text}`;
-  },
-
-  /** Instagram profile URL from a handle. */
-  instagramUrl() {
-    const handle = String(SITE.instagram).replace(/^@/, "").trim();
-    return `https://instagram.com/${handle}`;
-  },
-
-  /** Tel: link from the display phone number. */
-  phoneLink() {
-    return `tel:${String(SITE.phone).replace(/[^\d+]/g, "")}`;
-  },
-
-  /**
-   * UPI deep-link. Opens GPay / PhonePe / Paytm / BHIM on any phone.
-   * amount = number in rupees (may be 0 for a "pay later" link).
-   */
-  upiLink(amount = 0, note = "Mo Chara Cafe order") {
-    const params = new URLSearchParams({
-      pa: SITE.upiId,
-      pn: SITE.upiPayeeName,
-      am: String(amount || 0),
-      cu: "INR",
-      tn: note,
-    });
-    return `upi://pay?${params.toString()}`;
-  },
+    whatsappLink() { return "#"; },
+  instagramUrl() { return "#"; },
+  phoneLink() { return "#"; },
+  upiLink() { return "#"; },
 
   /**
    * Delivery charge for a given subtotal and distance in km.
